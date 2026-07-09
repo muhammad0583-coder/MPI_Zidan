@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Pengurangan Kreatif Kelas 1 SD - Bersama Pak Zidan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka One (Sangat cocok untuk anak-anak & edukasi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            background: radial-gradient(circle, #fef3c7 0%, #fde68a 100%);
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Custom scrollbar for friendly look */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef3c7;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+        }
+        .bounce-hover:active {
+            transform: scale(0.95);
+        }
+        /* Confetti animation */
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            animation: confetti-fall 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-amber-900 selection:bg-amber-200">
+
+<script>
+    // Sound FX engine using Web Audio API so no external assets are required
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new AudioContext();
+        }
+    }
+
+    function playSound(type) {
+        initAudio();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, now);
+            osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.1);
+        } else if (type === 'success') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.setValueAtTime(400, now + 0.08);
+            osc.frequency.setValueAtTime(600, now + 0.16);
+            osc.frequency.setValueAtTime(800, now + 0.24);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+            osc.start(now);
+            osc.stop(now + 0.5);
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(250, now);
+            osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+            osc.start(now);
+            osc.stop(now + 0.35);
+        } else if (type === 'pop') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, now);
+            osc.frequency.exponentialRampToValueAtTime(150, now + 0.15);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        } else if (type === 'levelup') {
+            // Arpeggio
+            const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const noteOsc = audioCtx.createOscillator();
+                const noteGain = audioCtx.createGain();
+                noteOsc.connect(noteGain);
+                noteGain.connect(audioCtx.destination);
+                noteOsc.type = 'triangle';
+                noteOsc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+                noteGain.gain.setValueAtTime(0.15, now + (idx * 0.08));
+                noteGain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.08) + 0.3);
+                noteOsc.start(now + (idx * 0.08));
+                noteOsc.stop(now + (idx * 0.08) + 0.3);
+            });
+        }
+    }
+</script>
+
+<header class="bg-amber-500 text-white py-3 px-6 shadow-lg flex justify-between items-center rounded-b-2xl border-b-4 border-amber-600 sticky top-0 z-50">
+    <div class="flex items-center space-x-3">
+        <span class="text-3xl">🎒</span>
+        <div>
+            <h1 class="text-xl md:text-2xl font-bold tracking-wide">Papan Petualangan Angka</h1>
+            <p id="nav-subtitle" class="text-xs text-amber-100 font-semibold">Bahasa Indonesia & Matematika Kelas 1 SD</p>
+        </div>
+    </div>
+    <div class="flex items-center space-x-2">
+        <!-- User Info Badge -->
+        <div id="user-badge" class="hidden bg-amber-600 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+            <span id="badge-name">Pemain</span>
+        </div>
+        <!-- Sound Button -->
+        <button onclick="playSound('click')" class="bg-amber-600 hover:bg-amber-700 p-2.5 rounded-xl text-lg font-bold transition-transform active:scale-95 shadow" title="Cek Suara">
+            <i class="fas fa-volume-up"></i>
+        </button>
+        <!-- Fullscreen Button -->
+        <button onclick="toggleFullscreen()" class="bg-amber-700 hover:bg-amber-800 p-2.5 rounded-xl text-lg font-bold transition-transform active:scale-95 shadow" title="Layar Penuh">
+            <i class="fas fa-expand" id="fullscreen-icon"></i>
+        </button>
+    </div>
+</header>
+
+<main class="flex-grow flex flex-col justify-center items-center p-4 md:p-6 max-w-7xl mx-auto w-full relative">
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden z-40"></div>
+
+    <!-- ============================================== -->
+    <!-- HALAMAN DEPAN: SELAMAT DATANG (PENGANTAR PAK ZIDAN) -->
+    <!-- ============================================== -->
+    <section id="screen-welcome" class="w-full max-w-3xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-amber-400 text-center space-y-6 transform transition-all duration-300">
+        <div class="relative inline-block">
+            <!-- Avatar Pak Zidan -->
+            <div class="w-28 h-28 md:w-36 md:h-36 bg-amber-100 border-4 border-amber-500 rounded-full mx-auto flex items-center justify-center text-6xl md:text-7xl shadow-inner animate-bounce">
+                👨‍🏫
+            </div>
+            <div class="absolute -bottom-1 -right-1 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">
+                Pak Zidan
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-amber-500">Halo Sahabat Cilik!</h2>
+            <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-left relative max-w-xl mx-auto">
+                <span class="absolute -top-3 left-6 bg-amber-400 text-amber-950 px-2 py-0.5 rounded text-xs font-bold">Pesan Motivasi Pak Zidan</span>
+                <p class="text-sm md:text-base text-amber-950 font-medium leading-relaxed mt-1">
+                    "Selamat datang di dunia petualangan pengurangan yang seru! Di sini, kita akan belajar bagaimana cara **mengambil** dan **memisahkan** benda-benda di sekitar kita. Belajar matematika itu asyik, lho! Isi namamu di bawah ini, lalu mari kita mulai penjelajahan hebat kita!"
+                </p>
+            </div>
+        </div>
+
+        <!-- Form Pemain -->
+        <div class="bg-amber-50/50 p-6 rounded-2xl border-2 border-dashed border-amber-300 max-w-md mx-auto space-y-4">
+            <h3 class="text-lg font-bold text-amber-800"><i class="fas fa-id-card mr-2"></i>Daftarkan Dirimu Terlebih Dahulu</h3>
+            <div class="space-y-3">
+                <div class="text-left">
+                    <label class="block text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">Nama Lengkap Siswa</label>
+                    <input type="text" id="input-name" placeholder="Tulis nama lengkapmu..." class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:outline-none focus:border-amber-500 text-base font-semibold shadow-inner text-center">
+                </div>
+                <div class="text-left">
+                    <label class="block text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">Asal Sekolah</label>
+                    <input type="text" id="input-school" placeholder="Tulis nama sekolahmu..." class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:outline-none focus:border-amber-500 text-base font-semibold shadow-inner text-center">
+                </div>
+            </div>
+        </div>
+
+        <button onclick="startGame()" class="bounce-hover bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xl py-4 px-10 rounded-2xl shadow-xl border-b-4 border-emerald-700 transition-transform hover:-translate-y-1 block mx-auto w-full max-w-md">
+            Mulai Petualangan! 🚀
+        </button>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- DASHBOARD MENU UTAMA -->
+    <!-- ============================================== -->
+    <section id="screen-dashboard" class="hidden w-full max-w-5xl space-y-6 transform transition-all duration-300">
+        
+        <!-- Welcome banner -->
+        <div class="bg-white rounded-2xl p-5 shadow-lg border-2 border-amber-300 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div class="flex items-center space-x-4">
+                <span class="text-4xl">👑</span>
+                <div>
+                    <h3 class="text-xl font-extrabold text-amber-900">Halo, <span id="dash-username" class="text-amber-500">Pemain Hebat</span>!</h3>
+                    <p class="text-sm text-amber-700 font-semibold"><i class="fas fa-school mr-1"></i> <span id="dash-userschool">SD Keren</span></p>
+                </div>
+            </div>
+            <!-- Progress Keseluruhan -->
+            <div class="w-full md:w-64 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>Progres Petualangan</span>
+                    <span id="adventure-progress-text">0/9 Tantangan</span>
+                </div>
+                <div class="w-full bg-amber-200 rounded-full h-3.5">
+                    <div id="adventure-progress-bar" class="bg-emerald-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            
+            <!-- MENU 1: TUJUAN & PANDUAN -->
+            <button onclick="showMenu('tujuan')" class="bounce-hover bg-white hover:bg-amber-50 p-5 rounded-2xl shadow-lg border-b-4 border-sky-400 hover:border-sky-500 transition-all text-center flex flex-col justify-between items-center group h-56">
+                <div class="w-16 h-16 rounded-full bg-sky-100 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">📋</div>
+                <div>
+                    <h4 class="font-extrabold text-base text-sky-950">1. Tujuan & Panduan</h4>
+                    <p class="text-xs text-sky-800 font-semibold mt-1">Mengapa dan bagaimana kita belajar ini.</p>
+                </div>
+                <span class="mt-3 bg-sky-500 text-white text-xs px-3 py-1 rounded-full font-bold">Buka Menu</span>
+            </button>
+
+            <!-- MENU 2: RANGKUMAN MATERI -->
+            <button onclick="showMenu('rangkuman')" class="bounce-hover bg-white hover:bg-amber-50 p-5 rounded-2xl shadow-lg border-b-4 border-rose-400 hover:border-rose-500 transition-all text-center flex flex-col justify-between items-center group h-56">
+                <div class="w-16 h-16 rounded-full bg-rose-100 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">💡</div>
+                <div>
+                    <h4 class="font-extrabold text-base text-rose-950">2. Rangkuman Materi</h4>
+                    <p class="text-xs text-rose-800 font-semibold mt-1">Konsep penjumlahan & pengurangan interaktif.</p>
+                </div>
+                <span class="mt-3 bg-rose-500 text-white text-xs px-3 py-1 rounded-full font-bold">Buka Belajar</span>
+            </button>
+
+            <!-- MENU 3: AYO BERPETUALANG -->
+            <button onclick="showMenu('petualangan')" class="bounce-hover bg-white hover:bg-amber-50 p-5 rounded-2xl shadow-lg border-b-4 border-emerald-400 hover:border-emerald-500 transition-all text-center flex flex-col justify-between items-center group h-56 relative overflow-hidden">
+                <div class="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-extrabold animate-pulse">SERU!</div>
+                <div class="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">⚔️</div>
+                <div>
+                    <h4 class="font-extrabold text-base text-emerald-950">3. Ayo Berpetualang</h4>
+                    <p class="text-xs text-emerald-800 font-semibold mt-1">Mainkan 3 Level & 3 Tantangan!</p>
+                </div>
+                <span id="petualangan-status-btn" class="mt-3 bg-emerald-500 text-white text-xs px-3 py-1 rounded-full font-bold">Main Sekarang</span>
+            </button>
+
+            <!-- MENU 4: ASESMEN SUMATIF -->
+            <button id="menu-btn-asesmen" onclick="showMenu('asesmen')" class="bounce-hover bg-white hover:bg-amber-50 p-5 rounded-2xl shadow-lg border-b-4 border-indigo-400 hover:border-indigo-500 transition-all text-center flex flex-col justify-between items-center group h-56 relative opacity-50 cursor-not-allowed" disabled>
+                <div class="absolute inset-0 bg-gray-900/10 rounded-2xl flex items-center justify-center backdrop-blur-[1px]" id="asesmen-lock-overlay">
+                    <div class="bg-amber-500 text-white text-xs font-bold px-2 py-1.5 rounded-lg shadow-md border-b-2 border-amber-700">🔒 Selesaikan Petualangan Dahulu</div>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🛠️</div>
+                <div>
+                    <h4 class="font-extrabold text-base text-indigo-950">4. Asesmen Sumatif</h4>
+                    <p class="text-xs text-indigo-800 font-semibold mt-1">Proyek praktik mandiri yang menantang.</p>
+                </div>
+                <span class="mt-3 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full font-bold">Mulai Praktik</span>
+            </button>
+
+            <!-- MENU 5: TANTANGAN HOTS -->
+            <button id="menu-btn-hots" onclick="showMenu('hots')" class="bounce-hover bg-white hover:bg-amber-50 p-5 rounded-2xl shadow-lg border-b-4 border-violet-400 hover:border-violet-500 transition-all text-center flex flex-col justify-between items-center group h-56 relative opacity-50 cursor-not-allowed" disabled>
+                <div class="absolute inset-0 bg-gray-900/10 rounded-2xl flex items-center justify-center backdrop-blur-[1px]" id="hots-lock-overlay">
+                    <div class="bg-amber-500 text-white text-xs font-bold px-2 py-1.5 rounded-lg shadow-md border-b-2 border-amber-700">🔒 Selesaikan Petualangan Dahulu</div>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-violet-100 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">🧠</div>
+                <div>
+                    <h4 class="font-extrabold text-base text-violet-950">5. Tantangan HOTS</h4>
+                    <p class="text-xs text-violet-800 font-semibold mt-1">Soal cerita tingkat tinggi bermakna.</p>
+                </div>
+                <span class="mt-3 bg-violet-500 text-white text-xs px-3 py-1 rounded-full font-bold">Mulai Asah Otak</span>
+            </button>
+        </div>
+
+        <!-- Motivasi Box -->
+        <div class="bg-amber-100 p-4 rounded-xl border border-amber-300 flex items-center space-x-3">
+            <span class="text-2xl animate-bounce">💡</span>
+            <p class="text-xs md:text-sm font-semibold text-amber-900">
+                <strong>Tips Pak Zidan:</strong> Selesaikan semua Level di <strong>Ayo Berpetualang (Menu 3)</strong> terlebih dahulu agar kamu bisa membuka menu <strong>Asesmen Sumatif</strong> dan <strong>Tantangan HOTS</strong>!
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- MENU 1: TUJUAN PEMBELAJARAN DAN PANDUAN -->
+    <!-- ============================================== -->
+    <section id="screen-tujuan" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-sky-400 space-y-6 transform transition-all duration-300">
+        <div class="flex justify-between items-center border-b-4 border-sky-100 pb-4">
+            <h3 class="text-2xl md:text-3xl font-extrabold text-sky-950"><i class="fas fa-bullseye text-sky-500 mr-2"></i>Tujuan & Panduan</h3>
+            <button onclick="backToDashboard()" class="bounce-hover bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2 rounded-xl text-sm transition-transform shadow border-b-2 border-amber-600">
+                <i class="fas fa-home mr-1"></i> Menu Utama
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Tujuan Pembelajaran -->
+            <div class="bg-sky-50/50 p-5 rounded-2xl border-2 border-dashed border-sky-300 space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🎯</span>
+                    <h4 class="font-extrabold text-lg text-sky-950">Tujuan Pembelajaran</h4>
+                </div>
+                <ul class="space-y-3 text-sm font-semibold text-sky-900 list-disc list-inside">
+                    <li>Murid mampu membuktikan konsep pengurangan sebagai aksi <span class="bg-amber-200 px-1 rounded text-amber-950 font-bold">"mengambil"</span> atau <span class="bg-amber-200 px-1 rounded text-amber-950 font-bold">"memisahkan"</span> sebagian benda dari sekumpulan benda konkret secara tepat.</li>
+                    <li>Menggunakan bilangan konkret yang banyaknya <span class="bg-sky-200 px-1.5 py-0.5 rounded font-extrabold text-sky-950">sampai 20</span>.</li>
+                    <li>Siswa terbiasa memahami bahasa masalah dalam teks instruksi ("tersisa", "diambil", "berkurang").</li>
+                </ul>
+            </div>
+
+            <!-- Panduan Penggunaan IFP -->
+            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-dashed border-amber-300 space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🖥️</span>
+                    <h4 class="font-extrabold text-lg text-amber-950">Panduan Penggunaan Papan Interaktif (IFP)</h4>
+                </div>
+                <ol class="space-y-3 text-sm font-semibold text-amber-900 list-decimal list-inside">
+                    <li>Gunakan **jari atau pena stylus** Anda langsung di atas Papan Tulis Digital Anda.</li>
+                    <li>Pada mode **Ayo Berpetualang**, ketuk objek langsung di layar untuk **mengambil/memisahkan** benda-benda itu sebelum menginput jawaban.</li>
+                    <li>Pada mode **Asesmen Sumatif**, geser/seret (drag & drop) buah-buahan dari keranjang utama menuju area tempat makan hewan untuk membaginya secara nyata.</li>
+                    <li>Gunakan mode **Fullscreen** agar aplikasi muat sempurna di layar Papan Interaktif kelas.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Tombol Lanjut -->
+        <div class="flex justify-center">
+            <button onclick="showMenu('rangkuman')" class="bounce-hover bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-3.5 px-8 rounded-xl shadow-lg border-b-4 border-sky-700 text-lg">
+                Selanjutnya: Belajar Materi Terlebih Dahulu 💡
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- MENU 2: RANGKUMAN MATERI INTERAKTIF -->
+    <!-- ============================================== -->
+    <section id="screen-rangkuman" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-rose-400 space-y-6 transform transition-all duration-300">
+        <div class="flex justify-between items-center border-b-4 border-rose-100 pb-4">
+            <h3 class="text-2xl md:text-3xl font-extrabold text-rose-950"><i class="fas fa-lightbulb text-rose-500 mr-2"></i>Rangkuman Materi Interaktif</h3>
+            <button onclick="backToDashboard()" class="bounce-hover bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2 rounded-xl text-sm transition-transform shadow border-b-2 border-amber-600">
+                <i class="fas fa-home mr-1"></i> Menu Utama
+            </button>
+        </div>
+
+        <!-- Navigation Slider for Rangkuman -->
+        <div class="relative">
+            <!-- Slide 1: Penjumlahan (Konsep Menggabungkan) -->
+            <div id="slide-materi-1" class="space-y-4">
+                <span class="bg-rose-500 text-white text-xs px-3 py-1 rounded-full font-bold">Halaman 1 dari 2</span>
+                <h4 class="text-xl font-bold text-rose-950">A. Penjumlahan itu "Menggabungkan" Benda 🍎➕🍏</h4>
+                <p class="text-sm font-semibold text-rose-900 leading-relaxed">
+                    Penjumlahan adalah proses **menggabungkan** atau mengumpulkan dua kelompok benda menjadi satu kesatuan yang semakin banyak!
+                </p>
+                <!-- Interactive Demo 1 -->
+                <div class="bg-rose-50 p-6 rounded-2xl border border-rose-200 flex flex-col items-center space-y-4">
+                    <p class="text-xs font-bold text-rose-800">Coba ketuk kotak di bawah ini untuk melihat penjumlahan!</p>
+                    <div class="flex flex-wrap items-center justify-center space-x-2 md:space-x-4 bg-white p-4 rounded-xl shadow-md">
+                        <!-- Grup A -->
+                        <div class="flex items-center space-x-1 p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+                            <span class="text-3xl animate-pulse">🍎</span>
+                            <span class="text-3xl animate-pulse">🍎</span>
+                            <span class="text-3xl animate-pulse">🍎</span>
+                            <span class="text-lg font-bold text-emerald-800 ml-1">(3 Apel)</span>
+                        </div>
+                        <span class="text-3xl font-extrabold text-amber-600">+</span>
+                        <!-- Grup B -->
+                        <div class="flex items-center space-x-1 p-2 bg-amber-50 rounded-lg border border-amber-200">
+                            <span class="text-3xl animate-pulse">🍏</span>
+                            <span class="text-3xl animate-pulse">🍏</span>
+                            <span class="text-lg font-bold text-amber-800 ml-1">(2 Apel Hijau)</span>
+                        </div>
+                        <span class="text-3xl font-extrabold text-amber-600">=</span>
+                        <!-- Hasil -->
+                        <div class="flex items-center space-x-1 p-2 bg-rose-100 rounded-lg border-2 border-rose-400">
+                            <span class="text-3xl">🍎</span>
+                            <span class="text-3xl">🍎</span>
+                            <span class="text-3xl">🍎</span>
+                            <span class="text-3xl">🍏</span>
+                            <span class="text-3xl">🍏</span>
+                            <span class="text-xl font-extrabold text-rose-950 ml-1">5 Apel!</span>
+                        </div>
+                    </div>
+                    <p class="text-sm font-bold text-rose-950 text-center">Tiga apel merah digabung dengan dua apel hijau menjadi lima apel seluruhnya!</p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Pengurangan (Konsep Mengambil/Memisahkan) -->
+            <div id="slide-materi-2" class="hidden space-y-4">
+                <span class="bg-rose-500 text-white text-xs px-3 py-1 rounded-full font-bold">Halaman 2 dari 2</span>
+                <h4 class="text-xl font-bold text-rose-950">B. Pengurangan itu "Mengambil" atau "Memisahkan" Benda 🍪❌</h4>
+                <p class="text-sm font-semibold text-rose-900 leading-relaxed">
+                    Pengurangan adalah proses **mengambil** sebagian benda dari sekumpulan benda, sehingga sisa benda menjadi **lebih sedikit**.
+                </p>
+                <!-- Interactive Demo 2 -->
+                <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 flex flex-col items-center space-y-4">
+                    <p class="text-xs font-bold text-amber-800"><i class="fas fa-hand-pointer mr-1"></i> KETUK Biskuit di bawah untuk "MEMAKAN" (MENGAMBIL)-nya dan amati rumusnya!</p>
+                    
+                    <!-- Interactive Cookie Simulator -->
+                    <div class="flex flex-col items-center space-y-3 w-full bg-white p-4 rounded-xl shadow-md">
+                        <div id="cookie-container" class="flex flex-wrap gap-3 justify-center min-h-[60px] p-2 bg-amber-50/50 rounded-xl w-full">
+                            <!-- Cookies are generated dynamically by JS -->
+                        </div>
+                        <div class="flex items-center space-x-3 text-lg md:text-xl font-extrabold text-amber-950 bg-amber-100 px-4 py-2 rounded-xl">
+                            <span id="materi-cookie-total">6</span> 
+                            <span>-</span> 
+                            <span id="materi-cookie-taken" class="text-red-500">0</span> 
+                            <span>=</span> 
+                            <span id="materi-cookie-left" class="text-green-600">6 Sisa</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="resetMateriCookies()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg border-b-2 border-amber-700 transition-all">
+                        <i class="fas fa-sync-alt mr-1"></i> Kembalikan Biskuit
+                    </button>
+                    <p class="text-xs font-semibold text-amber-900 text-center">Ketika kamu mengetuk biskuit, biskuit akan memudar melambangkan biskuit tersebut telah diambil/dimakan!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Buttons -->
+        <div class="flex justify-between items-center pt-4 border-t-2 border-rose-100">
+            <button id="btn-prev-materi" onclick="toggleMateriSlide(1)" class="bounce-hover bg-gray-200 hover:bg-gray-300 text-gray-800 font-extrabold px-5 py-2.5 rounded-xl text-sm transition-all border-b-2 border-gray-400 opacity-50 cursor-not-allowed" disabled>
+                <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+            </button>
+            <button id="btn-next-materi" onclick="toggleMateriSlide(2)" class="bounce-hover bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm transition-all border-b-2 border-rose-700 shadow-md">
+                Selanjutnya: Pengurangan <i class="fas fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+
+        <div id="materi-ready-action" class="hidden flex justify-center pt-2">
+            <button onclick="showMenu('petualangan')" class="bounce-hover bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-8 rounded-xl shadow-lg border-b-4 border-emerald-700 text-base">
+                Siap Berpetualang Sekarang! ⚔️
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- MENU 3: AYO BERPETUALANG (3 LEVEL & 3 TANTANGAN) -->
+    <!-- ============================================== -->
+    <section id="screen-petualangan" class="hidden w-full max-w-5xl space-y-6 transform transition-all duration-300">
+        
+        <!-- Header Petualangan -->
+        <div class="flex flex-col md:flex-row justify-between items-center bg-white p-5 rounded-2xl shadow-md border-b-4 border-emerald-400 gap-4">
+            <div>
+                <h3 class="text-2xl font-extrabold text-emerald-950"><i class="fas fa-compass text-emerald-500 mr-2"></i>Ayo Berpetualang: Hutan Angka</h3>
+                <p class="text-xs text-emerald-800 font-semibold mt-1">Selesaikan seluruh tantangan mudah, sedang, hingga sulit di setiap gerbang level!</p>
+            </div>
+            <button onclick="backToDashboard()" class="bounce-hover bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2 rounded-xl text-sm transition-transform shadow border-b-2 border-amber-600">
+                <i class="fas fa-home mr-1"></i> Menu Utama
+            </button>
+        </div>
+
+        <!-- Peta Progres Petualangan (Gerbang Level) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- LEVEL 1: KEBUN BUAH PAK ZIDAN -->
+            <div class="bg-white p-5 rounded-2xl shadow-lg border-2 border-emerald-300 space-y-4 flex flex-col justify-between">
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-600">Level 1</span>
+                        <span class="text-2xl">🍎</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-emerald-950">Kebun Buah Pak Zidan</h4>
+                    <p class="text-xs font-semibold text-emerald-800 leading-relaxed">Belajar mengurangi benda konkret yang sangat manis dan sehat dengan jumlah maksimal 10 buah.</p>
+                </div>
+                
+                <!-- Status Tantangan Level 1 -->
+                <div class="space-y-2 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 text-xs">
+                    <div class="flex justify-between items-center">
+                        <span>Mudah (Pengurangan s.d 5)</span>
+                        <span id="status-l1-easy"><i class="fas fa-circle-notch text-gray-400"></i> Belum</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Sedang (Pengurangan s.d 8)</span>
+                        <span id="status-l1-medium"><i class="fas fa-circle-notch text-gray-400"></i> Belum</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Sulit (Pengurangan s.d 10)</span>
+                        <span id="status-l1-hard"><i class="fas fa-circle-notch text-gray-400"></i> Belum</span>
+                    </div>
+                </div>
+
+                <button onclick="startLevel(1)" class="bounce-hover bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-md border-b-2 border-emerald-700 w-full">
+                    Masuk Level 1 🔑
+                </button>
+            </div>
+
+            <!-- LEVEL 2: DANAU IKAN BERWARNA -->
+            <div id="card-level-2" class="bg-white p-5 rounded-2xl shadow-lg border-2 border-emerald-300 space-y-4 flex flex-col justify-between opacity-80">
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-600">Level 2</span>
+                        <span class="text-2xl">🐟</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-emerald-950">Danau Ikan Berwarna</h4>
+                    <p class="text-xs font-semibold text-emerald-800 leading-relaxed">Menangkap dan memisahkan ikan-ikan cantik yang berenang lincah di air dengan jumlah maksimal 15 ekor.</p>
+                </div>
+                
+                <!-- Status Tantangan Level 2 -->
+                <div class="space-y-2 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 text-xs">
+                    <div class="flex justify-between items-center">
+                        <span>Mudah (Pengurangan s.d 10)</span>
+                        <span id="status-l2-easy"><i class="fas fa-lock text-gray-400 mr-1"></i> Terkunci</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Sedang (Pengurangan s.d 12)</span>
+                        <span id="status-l2-medium"><i class="fas fa-lock text-gray-400 mr-1"></i> Terkunci</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Sulit (Pengurangan s.d 15)</span>
+                        <span id="status-l2-hard"><i class="fas fa-lock text-gray-400 mr-1"></i> Terkunci</span>
+                    </div>
+                </div>
+
+                <button id="btn-start-l2" onclick="startLevel(2)" class="bounce-hover bg-emerald-400 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow border-b-2 border-emerald-600 w-full cursor-not-allowed opacity-60" disabled>
+                    <i class="fas fa-lock mr-1"></i> Selesaikan Level 1
+                </button>
+            </div>
+
+            <!-- LEVEL 3: GOA HARTA KARUN MAINAN -->
+            <div id="card-level-3" class="bg-white p-5 rounded-2xl shadow-lg border-2 border-emerald-300 space-y-4 flex flex-col justify-between opacity-80">
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-600">Level 3</span>
+                        <span class="text-2xl">🧸</span>
+                    </div>
+                    <h4 class="font-extrabold text-lg text-emerald-950">Goa Harta Karun Mainan</h4>
+                    <p class="text-xs font-semibold text-emerald-800 leading-relaxed">Mengumpulkan dan mengemasi mainan yang berserakan di dalam goa ajaib dengan jumlah maksimal 20 mainan.</p>
+                </div>
+                
+                <!-- Status Tantangan Level 3 -->
+                <div class="space-y-2 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 text-xs">
+                    <div class="flex justify-between items-center">
+                        <span>Mudah (Pengurangan s.d 15)</span>
+                        <span id="status-l3-easy"><i class="fas fa-lock text-gray-400 mr-1"></i> Terkunci</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Sedang (Pengurangan s.d 18)</span>
+                        <span id="status-l3-medium"><i class="fas fa-lock text-gray-400 mr-1"></i> Terkunci</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Sulit (Pengurangan s.d 20)</span>
+                        <span id="status-l3-hard"><i class="fas fa-lock text-gray-400 mr-1"></i> Terkunci</span>
+                    </div>
+                </div>
+
+                <button id="btn-start-l3" onclick="startLevel(3)" class="bounce-hover bg-emerald-400 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow border-b-2 border-emerald-600 w-full cursor-not-allowed opacity-60" disabled>
+                    <i class="fas fa-lock mr-1"></i> Selesaikan Level 2
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PLAYGROUND TANTANGAN PETUALANGAN (DITINGKATKAN UNTUK IFP) -->
+    <!-- ============================================== -->
+    <section id="screen-gameplay" class="hidden w-full max-w-4xl bg-white rounded-3xl p-5 md:p-7 shadow-2xl border-4 border-emerald-500 space-y-5 transform transition-all duration-300">
+        
+        <!-- Game Header Info -->
+        <div class="flex justify-between items-center border-b-2 border-emerald-100 pb-3">
+            <div>
+                <span id="game-level-badge" class="bg-emerald-500 text-white text-xs px-3 py-1 rounded-full font-bold">Level 1: Kebun Buah</span>
+                <span id="game-difficulty-badge" class="bg-amber-400 text-amber-950 text-xs px-3 py-1 rounded-full font-bold ml-1">Mudah</span>
+            </div>
+            <button onclick="exitGameplay()" class="bounce-hover bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-transform shadow border-b-2 border-rose-700">
+                <i class="fas fa-times mr-1"></i> Keluar
+            </button>
+        </div>
+
+        <!-- Instruksi Cerita Terbuka -->
+        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+            <h4 class="text-sm font-bold text-amber-900 flex items-center mb-1">
+                <span class="text-xl mr-2">📖</span> Cerita Masalah:
+            </h4>
+            <p id="game-story" class="text-xs md:text-sm font-medium text-amber-950 leading-relaxed">
+                Loading cerita...
+            </p>
+        </div>
+
+        <!-- Interactive Playground -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            
+            <!-- Area Benda Konkret (Sisi Kiri - Touch friendly) -->
+            <div class="lg:col-span-8 bg-emerald-50/50 p-4 rounded-2xl border-2 border-dashed border-emerald-300 flex flex-col justify-between space-y-3">
+                <div class="text-center">
+                    <p class="text-xs font-bold text-emerald-800"><i class="fas fa-hand-pointer mr-1"></i> KETUK benda di bawah untuk MENGAMBIL/MEMISAHKAN (ia akan memudar)!</p>
+                </div>
+                
+                <!-- Container Objek Benda -->
+                <div id="game-objects-container" class="flex flex-wrap gap-4 items-center justify-center p-4 bg-white rounded-xl shadow-inner min-h-[140px]">
+                    <!-- Generated dynamically -->
+                </div>
+
+                <!-- Live Subtraction Equation -->
+                <div class="flex items-center justify-center space-x-3 text-lg md:text-xl font-extrabold text-emerald-950 bg-emerald-100 p-2.5 rounded-xl border border-emerald-200">
+                    <span id="game-eq-total">0</span> 
+                    <span>-</span> 
+                    <span id="game-eq-taken" class="text-red-500">0 diambil</span> 
+                    <span>=</span> 
+                    <span id="game-eq-left" class="text-green-600">0 sisa</span>
+                </div>
+            </div>
+
+            <!-- Area Jawaban & Keypad Digital untuk IFP (Sisi Kanan) -->
+            <div class="lg:col-span-4 bg-amber-50 p-4 rounded-2xl border border-amber-200 flex flex-col justify-between space-y-4">
+                <div class="text-center space-y-2">
+                    <label class="block text-sm font-extrabold text-amber-950">Berapakah sisa benda?</label>
+                    <div class="text-3xl font-extrabold text-emerald-700 bg-white border-2 border-emerald-300 rounded-xl py-2 px-4 shadow-inner" id="game-answer-input">
+                        ?
+                    </div>
+                </div>
+
+                <!-- Digital Touch Numpad (Sangat Membantu di IFP Layar Lebar) -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="pressGameKey('1')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">1</button>
+                    <button onclick="pressGameKey('2')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">2</button>
+                    <button onclick="pressGameKey('3')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">3</button>
+                    <button onclick="pressGameKey('4')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">4</button>
+                    <button onclick="pressGameKey('5')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">5</button>
+                    <button onclick="pressGameKey('6')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">6</button>
+                    <button onclick="pressGameKey('7')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">7</button>
+                    <button onclick="pressGameKey('8')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">8</button>
+                    <button onclick="pressGameKey('9')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">9</button>
+                    <button onclick="pressGameKey('C')" class="bounce-hover bg-rose-100 hover:bg-rose-200 text-rose-700 p-3 rounded-lg font-bold text-xs shadow border-b-2 border-rose-300 active:bg-rose-300">HAPUS</button>
+                    <button onclick="pressGameKey('0')" class="bounce-hover bg-white hover:bg-amber-100 p-3 rounded-lg font-bold text-base shadow border-b-2 border-amber-300 active:bg-amber-200">0</button>
+                    <button onclick="pressGameKey('C_ALL')" class="bounce-hover bg-amber-200 hover:bg-amber-300 text-amber-900 p-3 rounded-lg font-bold text-xs shadow border-b-2 border-amber-400 active:bg-amber-400">RESET</button>
+                </div>
+
+                <!-- Submit Button -->
+                <button onclick="submitGameAnswer()" class="bounce-hover bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg border-b-4 border-emerald-700 w-full text-base transition-all">
+                    KIRIM JAWABAN <i class="fas fa-paper-plane ml-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification Message Area (No Native Alert) -->
+        <div id="game-feedback" class="hidden p-3 rounded-xl text-center font-bold text-sm transition-all duration-300">
+            Feedback message!
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- MENU 4: ASESMEN SUMATIF (PROYEK PRAKTIK MANIPULATIF) -->
+    <!-- ============================================== -->
+    <section id="screen-asesmen" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-indigo-500 space-y-6 transform transition-all duration-300">
+        
+        <div class="flex justify-between items-center border-b-4 border-indigo-100 pb-4">
+            <div>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-indigo-950"><i class="fas fa-tools text-indigo-500 mr-2"></i>Asesmen Sumatif Mandiri</h3>
+                <p class="text-xs text-indigo-800 font-semibold mt-1">Aktivitas Proyek Praktis: Buktikan Konsep Pengurangan dengan Membagi Makanan!</p>
+            </div>
+            <button onclick="backToDashboard()" class="bounce-hover bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2 rounded-xl text-sm transition-transform shadow border-b-2 border-amber-600">
+                <i class="fas fa-home mr-1"></i> Menu Utama
+            </button>
+        </div>
+
+        <!-- Instruksi Proyek Praktis -->
+        <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200 text-sm font-semibold text-indigo-950 space-y-2">
+            <span class="bg-indigo-500 text-white text-xs px-2.5 py-1 rounded-full font-bold">📋 INSTRUKSI TUGAS PROYEK:</span>
+            <p class="leading-relaxed">
+                "Halo, ilmuwan cilik! Ada **12 Pisang** segar di dalam keranjang utama. Moni si Monyet sedang kelaparan dan membutuhkan **5 Pisang**. Tugasmu adalah memindahkan 5 pisang dari keranjang ke piring Moni! Buktikan berapa pisang yang tersisa di dalam keranjang utama sekarang!"
+            </p>
+        </div>
+
+        <!-- Interactive Drag & Drop Sandbox/Tapping Simulator -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Keranjang Utama (Sisi Kiri) -->
+            <div class="md:col-span-5 bg-amber-50/50 p-4 rounded-2xl border-2 border-amber-300 flex flex-col justify-between items-center text-center space-y-3">
+                <div>
+                    <h4 class="font-extrabold text-amber-950 text-base">🛒 Keranjang Utama</h4>
+                    <p class="text-[11px] font-semibold text-amber-700">Sentuh pisang untuk dipindahkan ke Moni</p>
+                </div>
+                <div id="basket-container" class="flex flex-wrap gap-2.5 justify-center p-3 bg-amber-100/50 rounded-xl min-h-[120px] w-full">
+                    <!-- Generated Dynamically -->
+                </div>
+                <div class="bg-amber-200 px-3 py-1 rounded-lg text-xs font-extrabold text-amber-950">
+                    Jumlah: <span id="basket-count" class="text-sm">12</span> Pisang
+                </div>
+            </div>
+
+            <!-- Arrow Indicator -->
+            <div class="md:col-span-2 flex flex-col justify-center items-center text-indigo-400">
+                <i class="fas fa-arrow-right text-3xl hidden md:block"></i>
+                <i class="fas fa-arrow-down text-3xl block md:hidden my-2"></i>
+                <span class="text-xs font-bold text-center">Bagi Pisang</span>
+            </div>
+
+            <!-- Piring Moni (Sisi Kanan) -->
+            <div class="md:col-span-5 bg-indigo-50 p-4 rounded-2xl border-2 border-indigo-300 flex flex-col justify-between items-center text-center space-y-3">
+                <div>
+                    <h4 class="font-extrabold text-indigo-950 text-base">🐒 Piring Monyet Moni</h4>
+                    <p class="text-[11px] font-semibold text-indigo-700">Moni butuh 5 buah pisang!</p>
+                </div>
+                <div id="moni-container" class="flex flex-wrap gap-2.5 justify-center p-3 bg-indigo-100/50 rounded-xl min-h-[120px] w-full">
+                    <!-- Target Area -->
+                </div>
+                <div class="bg-indigo-200 px-3 py-1 rounded-lg text-xs font-extrabold text-indigo-950">
+                    Jumlah: <span id="moni-count" class="text-sm">0</span> Pisang
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Realtime Equation and Reset -->
+        <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-base md:text-lg font-extrabold text-indigo-950">
+                Rumus Proyekmu: <span class="bg-white px-3 py-1 rounded-lg border-2 border-indigo-300 text-indigo-600">12 - <span id="formula-taken">0</span> = <span id="formula-left">12</span> Sisa</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="resetAsesmenProject()" class="bounce-hover bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-4 py-2 rounded-xl text-xs transition-all border-b-2 border-gray-400">
+                    <i class="fas fa-sync-alt mr-1"></i> Mulai Ulang Proyek
+                </button>
+                <button onclick="submitAsesmenProject()" class="bounce-hover bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold px-6 py-2 rounded-xl text-xs transition-all shadow border-b-2 border-indigo-700">
+                    Kirim Laporan Proyek <i class="fas fa-check-circle ml-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Project feedback notification -->
+        <div id="asesmen-feedback" class="hidden p-3 rounded-xl text-center font-bold text-sm transition-all duration-300"></div>
+
+    </section>
+
+    <!-- ============================================== -->
+    <!-- MENU 5: TANTANGAN HOTS SOAL CERITA URAIAN -->
+    <!-- ============================================== -->
+    <section id="screen-hots" class="hidden w-full max-w-4xl bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-violet-500 space-y-6 transform transition-all duration-300">
+        
+        <div class="flex justify-between items-center border-b-4 border-violet-100 pb-4">
+            <div>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-violet-950"><i class="fas fa-brain text-violet-500 mr-2"></i>Tantangan Berpikir Kritis (HOTS)</h3>
+                <p class="text-xs text-violet-800 font-semibold mt-1">Gunakan kemampuan analisis hebatmu untuk memecahkan cerita berikut!</p>
+            </div>
+            <button onclick="backToDashboard()" class="bounce-hover bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2 rounded-xl text-sm transition-transform shadow border-b-2 border-amber-600">
+                <i class="fas fa-home mr-1"></i> Menu Utama
+            </button>
+        </div>
+
+        <!-- Soal HOTS -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <!-- Left Panel: Problem Card -->
+            <div class="md:col-span-7 bg-violet-50 p-5 rounded-2xl border-2 border-violet-200 space-y-4">
+                <div class="flex items-center space-x-2">
+                    <span class="text-3xl">🌳🐦</span>
+                    <h4 class="font-extrabold text-base text-violet-950">Cerita Burung di Pohon</h4>
+                </div>
+                <p class="text-xs md:text-sm font-semibold text-violet-900 leading-relaxed">
+                    "Di sebuah pohon rindang mula-mula ada **18 burung pipit** sedang berteduh. Tiba-tiba terdengar suara klakson mobil yang sangat keras <span class="bg-red-200 text-red-900 px-1 py-0.5 rounded font-extrabold">"TIIIT! 🚘"</span>. Sebagian burung terbang ketakutan karena kaget."
+                </p>
+                <div class="bg-white p-3 rounded-xl border border-violet-100 text-xs font-bold text-violet-950">
+                    Sekarang, burung yang masih tersisa di pohon tersebut hanya ada <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-sm font-extrabold">6 ekor</span>.
+                </div>
+                <div class="space-y-1.5 text-xs font-bold text-violet-950 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <p class="text-amber-800"><i class="fas fa-question-circle mr-1"></i> JAWABLAH DUA PERTANYAAN INI:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li>Berapa banyak burung yang terbang melarikan diri?</li>
+                        <li>Mengapa burung-burung itu memilih untuk terbang?</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Right Panel: Interactive Visualizer & On-Screen Writing/Typing for IFP -->
+            <div class="md:col-span-5 bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 flex flex-col justify-between space-y-4">
+                <div>
+                    <h4 class="font-bold text-xs text-amber-800 uppercase tracking-wider mb-2"><i class="fas fa-chart-pie mr-1"></i> Visualisasi Masalah</h4>
+                    <div class="flex flex-wrap gap-1 justify-center p-2.5 bg-white rounded-xl shadow-inner min-h-[80px]">
+                        <!-- 18 total small birds (e.g. emojis) to count and touch -->
+                        <span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span><span class="text-lg">🐦</span>
+                    </div>
+                </div>
+
+                <!-- Input Answers -->
+                <div class="space-y-3">
+                    <div class="text-left">
+                        <label class="block text-xs font-bold text-amber-700 mb-1">Jawaban Pertanyaan 1 (Tulis jumlah angkanya):</label>
+                        <input type="number" id="hots-ans-num" placeholder="Jumlah burung yang terbang..." class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 text-sm font-bold focus:outline-none focus:border-amber-500 shadow-inner text-center">
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-xs font-bold text-amber-700 mb-1">Jawaban Pertanyaan 2 (Alasannya secara singkat):</label>
+                        <textarea id="hots-ans-text" rows="2" placeholder="Karena burung merasa..." class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 text-xs font-semibold focus:outline-none focus:border-amber-500 shadow-inner leading-relaxed"></textarea>
+                    </div>
+                </div>
+
+                <button onclick="submitHotsAnswer()" class="bounce-hover bg-violet-500 hover:bg-violet-600 text-white font-extrabold py-3 px-4 rounded-xl shadow-md border-b-4 border-violet-700 text-sm w-full transition-all">
+                    Kirim Lembar Uraian HOTS <i class="fas fa-check-double ml-1"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- HOTS feedback box -->
+        <div id="hots-feedback" class="hidden p-3 rounded-xl text-center font-bold text-sm transition-all duration-300"></div>
+
+    </section>
+
+</main>
+
+<!-- Footer Informasional / Panduan Bantuan -->
+<footer class="bg-amber-100 py-3 px-6 text-center text-xs font-semibold text-amber-700 border-t border-amber-200 mt-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+    <div>
+        <span>Sistem Pembelajaran Mandiri Interaktif (MPI) SD Kelas 1</span>
+    </div>
+    <div class="flex items-center space-x-4">
+        <span>Pengembang: <strong>Pak Zidan & Tim Multimedia</strong></span>
+        <span>Mata Pelajaran: <strong>Bahasa Indonesia x Matematika</strong></span>
+    </div>
+</footer>
+
+<script>
+    // State management
+    const state = {
+        user: {
+            name: '',
+            school: ''
+        },
+        progress: {
+            l1: { easy: false, medium: false, hard: false },
+            l2: { easy: false, medium: false, hard: false },
+            l3: { easy: false, medium: false, hard: false }
+        },
+        gameplay: {
+            level: 1,
+            difficulty: 'easy',
+            correctAnswer: 0,
+            takenCount: 0,
+            objectsCount: 0,
+            emoji: '🍎'
+        },
+        asesmen: {
+            total: 12,
+            taken: 0,
+            target: 5
+        }
+    };
+
+    // Load state from localStorage if exists
+    function loadState() {
+        const saved = localStorage.getItem('mpi_papan_petualangan_state');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state.user = parsed.user || state.user;
+                state.progress = parsed.progress || state.progress;
+            } catch (e) {
+                console.error("Error loading state", e);
+            }
+        }
+    }
+
+    // Save state to localStorage
+    function saveState() {
+        localStorage.setItem('mpi_papan_petualangan_state', JSON.stringify(state));
+    }
+
+    // Initialize Page
+    window.onload = function() {
+        loadState();
+        if (state.user.name) {
+            // Already logged in previously
+            document.getElementById('input-name').value = state.user.name;
+            document.getElementById('input-school').value = state.user.school;
+        }
+        updateGlobalUI();
+        initMateriCookies();
+    };
+
+    // Main action: Start Game (Submit Profile)
+    function startGame() {
+        const nameInput = document.getElementById('input-name').value.trim();
+        const schoolInput = document.getElementById('input-school').value.trim();
+
+        if (!nameInput) {
+            playSound('wrong');
+            // Inform using HTML UI, not alert()
+            const inputField = document.getElementById('input-name');
+            inputField.classList.add('border-rose-500', 'bg-rose-50');
+            setTimeout(() => {
+                inputField.classList.remove('border-rose-500', 'bg-rose-50');
+            }, 1000);
+            return;
+        }
+
+        playSound('success');
+        state.user.name = nameInput;
+        state.user.school = schoolInput || 'SD Indonesia';
+        saveState();
+
+        updateGlobalUI();
+        showScreen('screen-dashboard');
+    }
+
+    function updateGlobalUI() {
+        // Update user badge
+        if (state.user.name) {
+            document.getElementById('user-badge').classList.remove('hidden');
+            document.getElementById('user-badge').classList.add('flex');
+            document.getElementById('badge-name').innerText = state.user.name;
+            document.getElementById('dash-username').innerText = state.user.name;
+            document.getElementById('dash-userschool').innerText = state.user.school;
+        }
+
+        // Calculate progress
+        let completed = 0;
+        const totalChallenges = 9; // 3 levels x 3 difficulties
+        
+        // Loop through progress
+        for (let level in state.progress) {
+            for (let diff in state.progress[level]) {
+                if (state.progress[level][diff]) completed++;
+            }
+        }
+
+        // Update levels unlocks
+        const l1Finished = state.progress.l1.easy && state.progress.l1.medium && state.progress.l1.hard;
+        const l2Finished = state.progress.l2.easy && state.progress.l2.medium && state.progress.l2.hard;
+
+        // Level 2 unlocking logic
+        const cardL2 = document.getElementById('card-level-2');
+        const btnL2 = document.getElementById('btn-start-l2');
+        if (l1Finished) {
+            cardL2.classList.remove('opacity-80');
+            btnL2.removeAttribute('disabled');
+            btnL2.classList.remove('bg-emerald-400', 'cursor-not-allowed', 'opacity-60');
+            btnL2.classList.add('bg-emerald-500', 'hover:bg-emerald-600');
+            btnL2.innerHTML = 'Masuk Level 2 🔑';
+        }
+
+        // Level 3 unlocking logic
+        const cardL3 = document.getElementById('card-level-3');
+        const btnL3 = document.getElementById('btn-start-l3');
+        if (l2Finished) {
+            cardL3.classList.remove('opacity-80');
+            btnL3.removeAttribute('disabled');
+            btnL3.classList.remove('bg-emerald-400', 'cursor-not-allowed', 'opacity-60');
+            btnL3.classList.add('bg-emerald-500', 'hover:bg-emerald-600');
+            btnL3.innerHTML = 'Masuk Level 3 🔑';
+        }
+
+        // Summative Assessments Unlocks (Unlocked ONLY when ALL 3 levels are complete)
+        const l3Finished = state.progress.l3.easy && state.progress.l3.medium && state.progress.l3.hard;
+        const allCompleted = l1Finished && l2Finished && l3Finished;
+
+        const menuBtnAsesmen = document.getElementById('menu-btn-asesmen');
+        const lockAsesmen = document.getElementById('asesmen-lock-overlay');
+        const menuBtnHots = document.getElementById('menu-btn-hots');
+        const lockHots = document.getElementById('hots-lock-overlay');
+
+        if (allCompleted) {
+            // Unlock Asesmen
+            menuBtnAsesmen.removeAttribute('disabled');
+            menuBtnAsesmen.classList.remove('opacity-50', 'cursor-not-allowed');
+            if (lockAsesmen) lockAsesmen.remove();
+            
+            // Unlock HOTS
+            menuBtnHots.removeAttribute('disabled');
+            menuBtnHots.classList.remove('opacity-50', 'cursor-not-allowed');
+            if (lockHots) lockHots.remove();
+        }
+
+        // Update Progress UI on Dash
+        document.getElementById('adventure-progress-text').innerText = `${completed}/${totalChallenges} Tantangan Selesai`;
+        const percentage = (completed / totalChallenges) * 100;
+        document.getElementById('adventure-progress-bar').style.width = `${percentage}%`;
+
+        // Update Level Status Labels
+        updateStatusLabels();
+    }
+
+    function updateStatusLabels() {
+        const levels = ['l1', 'l2', 'l3'];
+        const diffs = ['easy', 'medium', 'hard'];
+
+        levels.forEach(lvl => {
+            diffs.forEach(diff => {
+                const elementId = `status-${lvl}-${diff}`;
+                const el = document.getElementById(elementId);
+                if (!el) return;
+
+                const isLocked = (lvl === 'l2' && ! (state.progress.l1.easy && state.progress.l1.medium && state.progress.l1.hard)) ||
+                                 (lvl === 'l3' && ! (state.progress.l2.easy && state.progress.l2.medium && state.progress.l2.hard));
+
+                if (isLocked) {
+                    el.innerHTML = `<span class="text-gray-400 font-semibold"><i class="fas fa-lock text-[10px]"></i> Terkunci</span>`;
+                } else if (state.progress[lvl][diff]) {
+                    el.innerHTML = `<span class="text-emerald-600 font-extrabold"><i class="fas fa-check-circle"></i> Selesai!</span>`;
+                } else {
+                    el.innerHTML = `<span class="text-amber-500 font-semibold"><i class="fas fa-play text-[10px] mr-1"></i> Buka</span>`;
+                }
+            });
+        });
+    }
+
+    // Helper to change screen
+    function showScreen(screenId) {
+        // Hide all major screens
+        const screens = [
+            'screen-welcome', 'screen-dashboard', 'screen-tujuan', 
+            'screen-rangkuman', 'screen-petualangan', 'screen-gameplay',
+            'screen-asesmen', 'screen-hots'
+        ];
+        screens.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        });
+
+        // Show targets
+        const target = document.getElementById(screenId);
+        if (target) target.classList.remove('hidden');
+        playSound('click');
+    }
+
+    function showMenu(menuType) {
+        if (menuType === 'tujuan') showScreen('screen-tujuan');
+        else if (menuType === 'rangkuman') showScreen('screen-rangkuman');
+        else if (menuType === 'petualangan') showScreen('screen-petualangan');
+        else if (menuType === 'asesmen') {
+            initAsesmenProject();
+            showScreen('screen-asesmen');
+        }
+        else if (menuType === 'hots') showScreen('screen-hots');
+    }
+
+    function backToDashboard() {
+        showScreen('screen-dashboard');
+        updateGlobalUI();
+    }
+</script>
+
+<script>
+    // Slide Materi Navigation
+    function toggleMateriSlide(slideNum) {
+        playSound('click');
+        const s1 = document.getElementById('slide-materi-1');
+        const s2 = document.getElementById('slide-materi-2');
+        const prevBtn = document.getElementById('btn-prev-materi');
+        const nextBtn = document.getElementById('btn-next-materi');
+        const readyBtn = document.getElementById('materi-ready-action');
+
+        if (slideNum === 1) {
+            s1.classList.remove('hidden');
+            s2.classList.add('hidden');
+            prevBtn.setAttribute('disabled', 'true');
+            prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            nextBtn.classList.remove('hidden');
+            readyBtn.classList.add('hidden');
+        } else {
+            s1.classList.add('hidden');
+            s2.classList.remove('hidden');
+            prevBtn.removeAttribute('disabled');
+            prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextBtn.classList.add('hidden');
+            readyBtn.classList.remove('hidden');
+        }
+    }
+
+    // Interactive Demo Cookie Generator
+    function initMateriCookies() {
+        const container = document.getElementById('cookie-container');
+        if (!container) return;
+        container.innerHTML = '';
+        
+        let initialCount = 6;
+        for (let i = 0; i < initialCount; i++) {
+            const cookie = document.createElement('button');
+            cookie.className = "w-14 h-14 bg-amber-100 hover:bg-amber-200 rounded-full flex items-center justify-center text-3xl transition-transform active:scale-90 shadow border-2 border-amber-300 focus:outline-none";
+            cookie.innerHTML = "🍪";
+            cookie.dataset.taken = "false";
+            cookie.onclick = function() {
+                toggleCookie(cookie);
+            };
+            container.appendChild(cookie);
+        }
+        updateCookieEquation();
+    }
+
+    function toggleCookie(el) {
+        if (el.dataset.taken === "false") {
+            el.dataset.taken = "true";
+            el.classList.add('opacity-30', 'scale-90');
+            el.classList.remove('border-amber-300');
+            el.classList.add('border-red-300');
+            playSound('pop');
+        } else {
+            el.dataset.taken = "false";
+            el.classList.remove('opacity-30', 'scale-90');
+            el.classList.add('border-amber-300');
+            el.classList.remove('border-red-300');
+            playSound('click');
+        }
+        updateCookieEquation();
+    }
+
+    function updateCookieEquation() {
+        const container = document.getElementById('cookie-container');
+        const cookies = container.getElementsByTagName('button');
+        let total = cookies.length;
+        let taken = 0;
+
+        for (let cookie of cookies) {
+            if (cookie.dataset.taken === "true") taken++;
+        }
+
+        document.getElementById('materi-cookie-total').innerText = total;
+        document.getElementById('materi-cookie-taken').innerText = taken;
+        document.getElementById('materi-cookie-left').innerText = `${total - taken} Sisa`;
+    }
+
+    function resetMateriCookies() {
+        playSound('success');
+        initMateriCookies();
+    }
+</script>
+
+<script>
+    // Database Tantangan Petualangan (3 Level x 3 Tantangan)
+    const adventureDB = {
+        l1: {
+            easy: {
+                total: 5,
+                taken: 2,
+                emoji: '🍎',
+                story: "Di pohon apel Pak Zidan, tumbuh 5 apel merah yang segar. Anak monyet yang kelam kabut datang mengambil 2 apel untuk sarapannya. Coba bantu memisahkan apel tersebut dengan mengetuknya! Berapakah sisa apel di pohon sekarang?"
+            },
+            medium: {
+                total: 8,
+                taken: 3,
+                emoji: '🍊',
+                story: "Pak Zidan memetik 8 buah jeruk manis untuk disimpan di piring. Saat adik sedang bermain, ia merasa haus dan mengambil 3 jeruk untuk diperas menjadi es jeruk segar. Ketuk 3 buah jeruk untuk membuktikan jumlah jeruk yang berkurang!"
+            },
+            hard: {
+                total: 10,
+                taken: 4,
+                emoji: '🍓',
+                story: "Ada 10 buah stroberi merah mengkilap di kebun Pak Zidan. Sore hari, kelinci liar yang menggemaskan menyelinap masuk dan mengambil 4 stroberi. Coba ambil 4 stroberi untuk kelinci dengan cara mengetuknya, lalu tentukan sisanya!"
+            }
+        },
+        l2: {
+            easy: {
+                total: 10,
+                taken: 3,
+                emoji: '🐟',
+                story: "Di tepi Danau Berwarna, tampak ada 10 ekor ikan hias yang sedang asyik menari bersama. Tiba-tiba, 3 ekor ikan berenang menjauh pergi ke lubuk danau terdalam. Berapa ekor ikan yang masih tersisa berkumpul di tepi danau?"
+            },
+            medium: {
+                total: 12,
+                taken: 5,
+                emoji: '🐠',
+                story: "Wah, jaring nelayan mengangkat 12 ekor ikan badut kecil dari danau. Karena kasihan, nelayan tersebut mengambil 5 ekor ikan yang paling lincah dan melepaskannya kembali ke air danau yang jernih. Hitung sisa ikan di jaring sekarang!"
+            },
+            hard: {
+                total: 15,
+                taken: 7,
+                emoji: '🐸',
+                story: "Di daun teratai pinggir Danau Berwarna, ada 15 ekor katak hijau yang sedang bernyanyi riang gembira. Saat seekor elang terbang melintas, 7 katak terkejut dan memisahkan diri dengan melompat ke air. Berapa katak yang masih setia duduk bernyanyi di atas daun teratai?"
+            }
+        },
+        l3: {
+            easy: {
+                total: 15,
+                taken: 6,
+                emoji: '🧸',
+                story: "Di dalam Goa Harta Karun Mainan, ada 15 boneka beruang berbaris dengan sangat rapi. Karena ruangan terlalu penuh, peri penjaga goa mengambil 6 boneka beruang untuk diletakkan di tempat bermain khusus anak. Berapa sisa boneka di barisan utama?"
+            },
+            medium: {
+                total: 18,
+                taken: 9,
+                emoji: '🚗',
+                story: "Sebanyak 18 mobil mainan balap sedang diparkir di dalam goa. Pak Zidan memisahkan 9 mobil balap merah untuk dibersihkan dari debu goa. Berapa mobil mainan balap yang masih terparkir rapi di tempatnya?"
+            },
+            hard: {
+                total: 20,
+                taken: 11,
+                emoji: '🎈',
+                story: "Terdapat 20 balon warna-warni yang terbang mengambang menghiasi lorong Goa Mainan. Karena tiupan angin goa yang kencang, 11 balon terlepas dari talinya dan terbang tinggi menembus langit luar goa. Hitunglah berapa sisa balon yang masih terikat erat!"
+            }
+        }
+    };
+
+    // Main level selector trigger
+    function startLevel(lvlNum) {
+        // Tentukan tantangan mana yang belum dikerjakan pada level ini. Mulai dari yang paling mudah.
+        const lvlKey = `l${lvlNum}`;
+        let selectedDiff = 'easy';
+
+        if (state.progress[lvlKey].easy) {
+            selectedDiff = 'medium';
+        }
+        if (state.progress[lvlKey].easy && state.progress[lvlKey].medium) {
+            selectedDiff = 'hard';
+        }
+        if (state.progress[lvlKey].easy && state.progress[lvlKey].medium && state.progress[lvlKey].hard) {
+            // Jika sudah selesai semua, biarkan bermain kembali mode tersulit untuk pengulangan
+            selectedDiff = 'hard';
+        }
+
+        setupGameplay(lvlNum, selectedDiff);
+        showScreen('screen-gameplay');
+    }
+
+    function setupGameplay(lvl, diff) {
+        state.gameplay.level = lvl;
+        state.gameplay.difficulty = diff;
+
+        const levelData = adventureDB[`l${lvl}`][diff];
+        state.gameplay.total = levelData.total;
+        state.gameplay.taken = levelData.taken;
+        state.gameplay.emoji = levelData.emoji;
+        state.gameplay.correctAnswer = levelData.total - levelData.taken;
+        state.gameplay.takenCount = 0; // Reset user action
+
+        // Header Names
+        const lvlNames = { 1: "Kebun Buah Pak Zidan", 2: "Danau Ikan Berwarna", 3: "Goa Harta Karun Mainan" };
+        const diffNames = { easy: "Mudah", medium: "Sedang", hard: "Sulit" };
+
+        document.getElementById('game-level-badge').innerText = `Level ${lvl}: ${lvlNames[lvl]}`;
+        document.getElementById('game-difficulty-badge').innerText = diffNames[diff];
+        document.getElementById('game-story').innerText = levelData.story;
+        document.getElementById('game-answer-input').innerText = "?";
+
+        // Generate Playground Objects
+        generateGameObjects();
+        updateGameEquation();
+
+        // Clear feedback
+        const fb = document.getElementById('game-feedback');
+        fb.classList.add('hidden');
+    }
+
+    function generateGameObjects() {
+        const container = document.getElementById('game-objects-container');
+        container.innerHTML = '';
+
+        for (let i = 0; i < state.gameplay.total; i++) {
+            const btn = document.createElement('button');
+            btn.className = "w-14 h-14 bg-amber-50 hover:bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl transition-all active:scale-90 shadow-md border-2 border-emerald-200 focus:outline-none";
+            btn.innerHTML = state.gameplay.emoji;
+            btn.dataset.taken = "false";
+            btn.onclick = function() {
+                toggleGameObject(btn);
+            };
+            container.appendChild(btn);
+        }
+    }
+
+    function toggleGameObject(el) {
+        if (el.dataset.taken === "false") {
+            el.dataset.taken = "true";
+            el.classList.add('opacity-20', 'scale-90');
+            el.classList.remove('border-emerald-200');
+            el.classList.add('border-rose-400');
+            state.gameplay.takenCount++;
+            playSound('pop');
+        } else {
+            el.dataset.taken = "false";
+            el.classList.remove('opacity-20', 'scale-90');
+            el.classList.add('border-emerald-200');
+            el.classList.remove('border-rose-400');
+            state.gameplay.takenCount--;
+            playSound('click');
+        }
+        updateGameEquation();
+    }
+
+    function updateGameEquation() {
+        document.getElementById('game-eq-total').innerText = state.gameplay.total;
+        document.getElementById('game-eq-taken').innerText = `${state.gameplay.takenCount} diambil`;
+        document.getElementById('game-eq-left').innerText = `${state.gameplay.total - state.gameplay.takenCount} sisa`;
+    }
+
+    // Touch Numpad Actions
+    function pressGameKey(key) {
+        playSound('click');
+        const inputDiv = document.getElementById('game-answer-input');
+        let current = inputDiv.innerText;
+
+        if (key === 'C') {
+            if (current.length > 1) {
+                inputDiv.innerText = current.slice(0, -1);
+            } else {
+                inputDiv.innerText = '?';
+            }
+        } else if (key === 'C_ALL') {
+            inputDiv.innerText = '?';
+            // Also reset taking objects
+            setupGameplay(state.gameplay.level, state.gameplay.difficulty);
+        } else {
+            if (current === '?') {
+                inputDiv.innerText = key;
+            } else {
+                if (current.length < 2) { // Max digits is 2
+                    inputDiv.innerText = current + key;
+                }
+            }
+        }
+    }
+
+    // Submit Game Answer Action
+    function submitGameAnswer() {
+        const inputDiv = document.getElementById('game-answer-input');
+        const playerAns = parseInt(inputDiv.innerText);
+        const fb = document.getElementById('game-feedback');
+
+        if (isNaN(playerAns)) {
+            playSound('wrong');
+            fb.className = "p-3 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300 block";
+            fb.innerText = "⚠️ Masukkan jawabanmu terlebih dahulu menggunakan keypad cilik!";
+            return;
+        }
+
+        const levelKey = `l${state.gameplay.level}`;
+        const diffKey = state.gameplay.difficulty;
+
+        // Validasi konsep aksi: Apakah jumlah benda yang diambil sudah sesuai dengan cerita?
+        const isActionCorrect = (state.gameplay.takenCount === state.gameplay.taken);
+        const isMathCorrect = (playerAns === state.gameplay.correctAnswer);
+
+        if (isActionCorrect && isMathCorrect) {
+            // JAWABAN BENAR & AKSI BENAR
+            playSound('levelup');
+            triggerConfetti();
+            fb.className = "p-4 rounded-xl text-center font-extrabold text-base bg-emerald-100 text-emerald-800 border-2 border-emerald-300 block animate-bounce";
+            fb.innerHTML = `🎉 LUAR BIASA! Jawabanmu ${playerAns} BENAR dan kamu telah membuktikan konsep pengurangan dengan tepat! 👍`;
+
+            // Simpan Progres
+            state.progress[levelKey][diffKey] = true;
+            saveState();
+            updateGlobalUI();
+
+            // Next step button inside feedback
+            setTimeout(() => {
+                let nextActionText = "Lanjut Tantangan!";
+                let nextFunction = "autoNextGameplay()";
+                
+                fb.innerHTML += `
+                    <div class="mt-3 flex justify-center">
+                        <button onclick="${nextFunction}" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-2 rounded-xl text-sm border-b-2 border-emerald-800 shadow-md">
+                            ${nextActionText} <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                `;
+            }, 600);
+
+        } else if (!isActionCorrect && isMathCorrect) {
+            // JAWABAN BENAR TAPI AKSI / SENTUHAN BELUM BENAR
+            playSound('wrong');
+            fb.className = "p-4 rounded-xl text-center font-bold text-sm bg-amber-100 text-amber-800 border-2 border-amber-300 block";
+            fb.innerHTML = `💡 Angka sisa ${playerAns} sudah benar! Tapi kamu belum membuktikannya di layar. <br>**Coba ketuk ${state.gameplay.taken} buah di dalam kotak terlebih dahulu untuk membuang/mengambilnya** agar terbukti!`;
+        } else {
+            // JAWABAN SALAH
+            playSound('wrong');
+            fb.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border-2 border-rose-300 block";
+            fb.innerHTML = `❌ Sayang sekali, jawabanmu masih belum tepat. <br>Ingat, ada ${state.gameplay.total} buah, lalu diambil ${state.gameplay.taken} buah. Hitung sisa buah yang masih menyala terang!`;
+        }
+    }
+
+    function autoNextGameplay() {
+        const lvl = state.gameplay.level;
+        const diff = state.gameplay.difficulty;
+
+        if (diff === 'easy') {
+            setupGameplay(lvl, 'medium');
+        } else if (diff === 'medium') {
+            setupGameplay(lvl, 'hard');
+        } else {
+            // Level ini selesai! Kembali ke pemilihan Level
+            playSound('levelup');
+            showScreen('screen-petualangan');
+        }
+    }
+
+    function exitGameplay() {
+        showScreen('screen-petualangan');
+    }
+</script>
+
+<script>
+    // Asesmen Sumatif Practical Section
+    function initAsesmenProject() {
+        state.asesmen.taken = 0;
+        state.asesmen.total = 12;
+        state.asesmen.target = 5;
+
+        // Clear feedback
+        const fb = document.getElementById('asesmen-feedback');
+        fb.classList.add('hidden');
+
+        // Draw containers
+        drawAsesmenContainers();
+        updateAsesmenEquation();
+    }
+
+    function drawAsesmenContainers() {
+        const basket = document.getElementById('basket-container');
+        const moni = document.getElementById('moni-container');
+
+        basket.innerHTML = '';
+        moni.innerHTML = '';
+
+        // Draw bananas in basket
+        const leftCount = state.asesmen.total - state.asesmen.taken;
+        for (let i = 0; i < leftCount; i++) {
+            const banana = document.createElement('button');
+            banana.className = "w-11 h-11 bg-yellow-100 hover:bg-yellow-200 rounded-full flex items-center justify-center text-2xl transition-all active:scale-90 border-2 border-yellow-300 focus:outline-none animate-pulse";
+            banana.innerHTML = "🍌";
+            banana.onclick = function() {
+                moveBananaToMoni();
+            };
+            basket.appendChild(banana);
+        }
+
+        // Draw bananas in Moni plate
+        for (let i = 0; i < state.asesmen.taken; i++) {
+            const banana = document.createElement('button');
+            banana.className = "w-11 h-11 bg-yellow-100 hover:bg-yellow-200 rounded-full flex items-center justify-center text-2xl transition-all active:scale-90 border-2 border-indigo-400 focus:outline-none";
+            banana.innerHTML = "🍌";
+            banana.onclick = function() {
+                moveBananaToBasket();
+            };
+            moni.appendChild(banana);
+        }
+
+        document.getElementById('basket-count').innerText = leftCount;
+        document.getElementById('moni-count').innerText = state.asesmen.taken;
+    }
+
+    function moveBananaToMoni() {
+        if (state.asesmen.taken < state.asesmen.total) {
+            playSound('pop');
+            state.asesmen.taken++;
+            drawAsesmenContainers();
+            updateAsesmenEquation();
+        }
+    }
+
+    function moveBananaToBasket() {
+        if (state.asesmen.taken > 0) {
+            playSound('click');
+            state.asesmen.taken--;
+            drawAsesmenContainers();
+            updateAsesmenEquation();
+        }
+    }
+
+    function updateAsesmenEquation() {
+        const left = state.asesmen.total - state.asesmen.taken;
+        document.getElementById('formula-taken').innerText = state.asesmen.taken;
+        document.getElementById('formula-left').innerText = left;
+    }
+
+    function resetAsesmenProject() {
+        playSound('success');
+        initAsesmenProject();
+    }
+
+    function submitAsesmenProject() {
+        const fb = document.getElementById('asesmen-feedback');
+        fb.classList.remove('hidden');
+
+        const isCorrectTarget = (state.asesmen.taken === state.asesmen.target);
+        const sisaModel = state.asesmen.total - state.asesmen.taken;
+
+        if (isCorrectTarget) {
+            playSound('success');
+            triggerConfetti();
+            fb.className = "p-4 rounded-xl text-center font-extrabold text-base bg-emerald-100 text-emerald-800 border-2 border-emerald-300 block animate-bounce";
+            fb.innerHTML = `🏆 PROYEK BERHASIL! <br>Kamu berhasil membuktikan bahwa 12 dikurangi 5 menghasilkan sisa 7 buah pisang di keranjang! Laporan praktikmu tercatat berpredikat SANGAT BAIK!`;
+        } else {
+            playSound('wrong');
+            fb.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border-2 border-rose-300 block";
+            fb.innerHTML = `❌ Proyek belum tepat. Moni membutuhkan tepat 5 pisang! Saat ini di piring Moni baru ada ${state.asesmen.taken} pisang. Atur kembali jumlah pisang dengan memindahkannya!`;
+        }
+    }
+</script>
+
+<script>
+    function submitHotsAnswer() {
+        const ansNum = parseInt(document.getElementById('hots-ans-num').value);
+        const ansText = document.getElementById('hots-ans-text').value.trim();
+        const fb = document.getElementById('hots-feedback');
+
+        fb.classList.remove('hidden');
+
+        if (isNaN(ansNum) || !ansText) {
+            playSound('wrong');
+            fb.className = "p-3 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300 block";
+            fb.innerText = "⚠️ Mohon isi kedua kolom jawaban di atas terlebih dahulu!";
+            return;
+        }
+
+        // HOTS Logic: total birds = 18. Left = 6. Taken (flown) = 12.
+        const isMathCorrect = (ansNum === 12);
+        
+        // Cek deskripsi kualitatif sederhana (panjang teks minimal 10 huruf)
+        const isDescriptionSensible = (ansText.length >= 10);
+
+        if (isMathCorrect && isDescriptionSensible) {
+            playSound('levelup');
+            triggerConfetti();
+            fb.className = "p-4 rounded-xl text-center font-extrabold text-base bg-violet-100 text-violet-800 border-2 border-violet-300 block animate-bounce";
+            fb.innerHTML = `🌟 HEBAT DAN CERDAS! <br>Analisis Matematikamu BENAR (18 - 6 = 12 burung terbang). <br>Penjelasanmu juga logis dan masuk akal. Pak Zidan bangga sekali dengan kemampuan berpikir kritismu!`;
+        } else if (isMathCorrect && !isDescriptionSensible) {
+            playSound('wrong');
+            fb.className = "p-4 rounded-xl text-center font-bold text-sm bg-amber-100 text-amber-800 border-2 border-amber-300 block";
+            fb.innerHTML = `💡 Hitunganmu (12 Burung) sudah benar! Namun, tolong berikan alasan yang lebih jelas dan lengkap di kolom kedua tentang mengapa mereka terkejut dan terbang.`;
+        } else {
+            playSound('wrong');
+            fb.className = "p-4 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border-2 border-rose-300 block";
+            fb.innerHTML = `❌ Hitungan burung yang terbang masih keliru. Jika awalnya ada 18 dan sisa burung di pohon tinggal 6, maka burung yang terbang adalah hasil dari 18 dikurangi 6! Coba hitung lagi ya!`;
+        }
+    }
+</script>
+
+<script>
+    // Confetti celebration animation helper
+    function triggerConfetti() {
+        const container = document.getElementById('confetti-container');
+        if (!container) return;
+
+        const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
+        for (let i = 0; i < 40; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = `${Math.random() * 100}%`;
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = `${Math.random() * 0.8}s`;
+            confetti.style.borderRadius = '50%';
+            container.appendChild(confetti);
+
+            // Clean up
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+    }
+
+    // Toggle Screen Fullscreen Mode for IFP
+    function toggleFullscreen() {
+        playSound('click');
+        const icon = document.getElementById('fullscreen-icon');
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().then(() => {
+                icon.className = 'fas fa-compress';
+            }).catch(err => {
+                console.error("Error enabling fullscreen", err);
+            });
+        } else {
+            document.exitFullscreen().then(() => {
+                icon.className = 'fas fa-expand';
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
